@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Go On A Date With Me Jaanu? 🌸</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:        #ff6b9d;
+      --pink-light:  #ffb3cc;
+      --pink-pale:   #fff0f5;
+      --purple:      #c084fc;
+      --purple-dark: #9333ea;
+      --cream:       #fffaf9;
+      --text:        #2d1b2e;
+      --text-soft:   #7c5d7e;
+      --shadow:      0 6px 28px rgba(255,107,157,0.18);
+      --shadow-sm:   0 2px 12px rgba(255,107,157,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── FLOATING HEARTS BACKGROUND ─────────────────── */
+    #heartsBg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      opacity: 0;
+      animation: floatHeart linear infinite;
+    }
+    @keyframes floatHeart {
+      0%   { transform: translateY(100vh) scale(0.6); opacity: 0.65; }
+      100% { transform: translateY(-10vh)  scale(1.1); opacity: 0; }
+    }
+
+    /* ── PAGE WRAPPER ────────────────────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    .hidden { display: none !important; }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #hero { background: linear-gradient(150deg, #fff0f8 0%, #f3e8ff 100%); }
+
+    .cat-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 28px;
+    }
+    .cat-img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: var(--shadow);
+      display: block;
+    }
+    .cat-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: white;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      animation: bounce 1.8s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    .hero-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.9rem, 6vw, 3rem);
+      color: var(--pink);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 48px;
+      font-size: 1.25rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .btn-yes:hover { transform: scale(1.07); box-shadow: 0 10px 36px rgba(255,107,157,0.35); }
+
+    .btn-no {
+      background: #fff;
+      color: var(--text-soft);
+      border: 2px solid var(--pink-light);
+      border-radius: 50px;
+      padding: 13px 36px;
+      font-size: 1.05rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+      white-space: nowrap;
+    }
+
+    /* ── SHARED CARD ─────────────────────────────────── */
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 36px 32px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 500px) {
+      .card { padding: 28px 20px; }
+    }
+
+    .card-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.3rem, 4vw, 1.75rem);
+      color: var(--pink);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .card-sub {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    /* ── FORM FIELDS ─────────────────────────────────── */
+    .field { margin-top: 18px; text-align: left; }
+    .field:first-of-type { margin-top: 0; }
+
+    .field label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    .field input {
+      width: 100%;
+      border: 2px solid var(--pink-light);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background: var(--pink-pale);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field input:focus {
+      border-color: var(--pink);
+      background: #fff;
+    }
+
+    .btn-submit {
+      display: block;
+      width: 100%;
+      margin-top: 28px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 24px;
+      font-size: 1.15rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .btn-submit:hover { transform: scale(1.03); box-shadow: 0 10px 32px rgba(255,107,157,0.3); }
+
+    /* ── PAGE HEADERS (yes/activity/phone) ───────────── */
+    .pg-icon  { font-size: 3.2rem; margin-bottom: 14px; }
+    .pg-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.4rem, 5vw, 2.1rem);
+      color: var(--pink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .pg-sub {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      margin-bottom: 32px;
+      line-height: 1.6;
+      max-width: 360px;
+    }
+
+    /* ── YES PAGE ────────────────────────────────────── */
+    #yes-page { background: linear-gradient(150deg, #fef3f8 0%, #ede9fe 100%); }
+
+    .happy-gif {
+      width: 150px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      animation: wiggle 1.4s ease-in-out infinite;
+    }
+    @keyframes wiggle {
+      0%,100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(4deg); }
+    }
+
+    /* ── ACTIVITY PAGE ───────────────────────────────── */
+    #activity-page { background: linear-gradient(150deg, #fdf4ff 0%, #fce7f3 100%); }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .activity-btn {
+      border: 2px solid var(--pink-light);
+      background: var(--pink-pale);
+      border-radius: 16px;
+      padding: 14px 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.4;
+    }
+    .activity-btn:hover {
+      border-color: var(--pink);
+      background: #fff;
+    }
+    .activity-btn.selected {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      border-color: transparent;
+      transform: scale(1.04);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* "Other" input that appears */
+    #otherInput {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      border: 2px solid var(--pink-light);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background: var(--pink-pale);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    #otherInput:focus { border-color: var(--pink); background: #fff; }
+
+    /* ── PHONE PAGE ──────────────────────────────────── */
+    #phone-page { background: linear-gradient(150deg, #fff0f8 0%, #ede9fe 100%); }
+
+    /* ── FINAL PAGE ──────────────────────────────────── */
+    #final-page { background: linear-gradient(150deg, #fff0f8 0%, #ede9fe 100%); }
+
+    .final-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+
+    .final-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 36px 32px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .final-card h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--pink);
+      margin-bottom: 20px;
+    }
+    .summary-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--pink-pale);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      text-align: left;
+      font-size: 0.97rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .summary-row .icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .summary-row strong { color: var(--purple-dark); }
+    .ps-note {
+      font-size: 0.8rem;
+      color: #c4b0c5;
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+
+    /* ── ADMIN PANEL ─────────────────────────────────── */
+    #admin-panel {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,10,22,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+      padding: 32px 16px;
+    }
+    .admin-inner {
+      max-width: 660px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 32px;
+    }
+    .admin-inner h2 {
+      font-family: 'Pacifico', cursive;
+      color: var(--pink);
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+    .admin-inner p.admin-hint {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+    }
+    .response-card {
+      border: 2px solid var(--pink-light);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      font-size: 0.93rem;
+      line-height: 1.75;
+      background: var(--pink-pale);
+    }
+    .response-card strong { color: var(--purple-dark); }
+    .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .admin-close {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 26px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+    }
+    .clear-btn {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+    }
+    .no-responses { color: var(--text-soft); font-style: italic; }
+  </style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div id="heartsBg"></div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="page" id="hero">
+
+  <div class="cat-wrap">
+    <img
+      class="cat-img"
+      src="/cat.jpg"
+      alt="Persian cat"
+      onerror="this.src='https://placekitten.com/400/400'"
+    />
+    <div class="cat-badge">😎</div>
+  </div>
+
+  <h1 class="hero-title">
+    Will you go on a date<br/>with me, Jaanu? 😎
+  </h1>
+  <p class="hero-sub">
+    I promise I'm only slightly chaotic 🙈<br/>
+    (the cat approves, so that's something)
+  </p>
+
+  <div class="btn-row">
+    <button class="btn-yes" onclick="goToYes()">YES 💕</button>
+    <button class="btn-no" id="noBtn" onmouseover="runAway(event)" onclick="runAway(event)">No 😔</button>
+  </div>
+
+</section>
+
+<!-- ══════════════════ YES PAGE ══════════════════ -->
+<section class="page hidden" id="yes-page">
+
+  <img
+    class="happy-gif"
+    src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif"
+    alt="happy dance"
+    onerror="this.style.display='none'"
+  />
+
+  <h1 class="pg-title">WAIT — you actually said YES?? 😭</h1>
+  <p class="pg-sub">I was so ready for you to say no 😅<br/>Okay okay, let's plan this properly!</p>
+
+  <div class="card">
+    <h2 class="card-title">📅 So… when is it?</h2>
+    <p class="card-sub">Pick the perfect day and time for us ✨</p>
+
+    <div class="field">
+      <label>📆 Date</label>
+      <input type="date" id="dateInput" />
+    </div>
+
+    <div class="field">
+      <label>🕐 Time</label>
+      <input type="time" id="timeInput" />
+    </div>
+
+    <div class="field">
+      <label>📍 Venue / Location of our date</label>
+      <input type="text" id="locationInput" placeholder="e.g. Café XYZ, Phoenix Mall, Marine Drive…" />
+    </div>
+
+    <button class="btn-submit" onclick="goToActivity()">Looks good! →</button>
+  </div>
+
+</section>
+
+<!-- ══════════════════ ACTIVITY PAGE ══════════════════ -->
+<section class="page hidden" id="activity-page">
+
+  <div class="pg-icon">☀️✨</div>
+  <h1 class="pg-title">What are we doing?</h1>
+  <p class="pg-sub">Pick whatever sounds most fun to you 💕</p>
+
+  <div class="card">
+    <div class="activity-grid" id="activityGrid">
+      <button class="activity-btn" onclick="selectActivity(this)">☕ Café date</button>
+      <button class="activity-btn" onclick="selectActivity(this)">🍜 Dinner out</button>
+      <button class="activity-btn" onclick="selectActivity(this)">🎬 Movie night</button>
+      <button class="activity-btn" onclick="selectActivity(this)">🌅 Sunset walk</button>
+      <button class="activity-btn" onclick="selectActivity(this)">🎳 Bowling / Games</button>
+      <button class="activity-btn" onclick="selectActivity(this)">🛍️ Mall stroll</button>
+      <button class="activity-btn" onclick="selectActivity(this)">🍦 Ice cream run</button>
+      <button class="activity-btn" onclick="selectActivity(this)">🎡 Amusement park</button>
+      <button class="activity-btn" id="otherBtn" onclick="selectOther(this)" style="grid-column: span 2;">✏️ Other — I'll tell you!</button>
+    </div>
+
+    <input type="text" id="otherInput" placeholder="So what did you have in mind? 👀" />
+
+    <button class="btn-submit" onclick="goToPhone()">This one! 💕</button>
+  </div>
+
+</section>
+
+<!-- ══════════════════ PHONE PAGE ══════════════════ -->
+<section class="page hidden" id="phone-page">
+
+  <div class="pg-icon">📱</div>
+  <h1 class="pg-title">One last thing — your number?</h1>
+  <p class="pg-sub">So I can confirm the plan!<br/>Promise I won't spam you (much) 😉</p>
+
+  <div class="card">
+    <div class="field">
+      <label>📞 Your number</label>
+      <input type="tel" id="phoneInput" placeholder="+91 98765 43210" />
+    </div>
+    <button class="btn-submit" onclick="submitAll()">Lock it in! 🔒💕</button>
+  </div>
+
+</section>
+
+<!-- ══════════════════ FINAL PAGE ══════════════════ -->
+<section class="page hidden" id="final-page">
+
+  <div class="final-emoji">🎉💕🐾</div>
+
+  <div class="final-card">
+    <h2>It's a date, Jaanu! 🌸</h2>
+
+    <div id="summaryRows"></div>
+
+    <p class="ps-note">
+      PS: Normal people text. I made a whole website.<br/>
+      During work hours. For you. No big deal 🙃
+    </p>
+  </div>
+
+</section>
+
+<!-- ══════════════════ ADMIN PANEL ══════════════════ -->
+<div id="admin-panel">
+  <div class="admin-inner">
+    <h2>🗝️ Responses Dashboard</h2>
+    <p class="admin-hint">All responses she submitted on this device are stored here.</p>
+    <div id="responsesList"></div>
+    <div class="admin-actions">
+      <button class="admin-close" onclick="closeAdmin()">Close</button>
+      <button class="clear-btn" onclick="clearResponses()">Clear all responses</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── FLOATING HEARTS ── */
+  const hBg = document.getElementById('heartsBg');
+  ['💕','🌸','💗','✨','💖','🌷','💝','🐾'].forEach((e, i) => {
+    for (let j = 0; j < 2; j++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = e;
+      h.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        font-size: ${0.9 + Math.random() * 1.1}rem;
+        animation-duration: ${7 + Math.random() * 9}s;
+        animation-delay: ${Math.random() * 10}s;
+      `;
+      hBg.appendChild(h);
+    }
+  });
+
+  /* ── STATE ── */
+  let selectedActivity = '';
+  let isOtherSelected  = false;
+
+  /* ── NO BUTTON RUNS AWAY ── */
+  function runAway(e) {
+    if (e.type === 'click') e.preventDefault();
+    const btn = document.getElementById('noBtn');
+    const bw = btn.offsetWidth, bh = btn.offsetHeight;
+    const x = Math.random() * (window.innerWidth  - bw - 40) + 20;
+    const y = Math.random() * (window.innerHeight - bh - 40) + 20;
+    btn.style.cssText += `position:fixed;left:${x}px;top:${y}px;z-index:999;`;
+  }
+
+  /* ── PAGE NAVIGATION ── */
+  function show(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToYes() { show('yes-page'); }
+
+  function goToActivity() {
+    const date     = document.getElementById('dateInput').value;
+    const time     = document.getElementById('timeInput').value;
+    const location = document.getElementById('locationInput').value.trim();
+    if (!date || !time || !location) {
+      alert('Please fill in the date, time, and venue first! 🥺');
+      return;
+    }
+    show('activity-page');
+  }
+
+  function selectActivity(btn) {
+    document.querySelectorAll('.activity-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedActivity = btn.textContent.trim();
+    isOtherSelected  = false;
+    document.getElementById('otherInput').style.display = 'none';
+  }
+
+  function selectOther(btn) {
+    document.querySelectorAll('.activity-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    isOtherSelected = true;
+    const inp = document.getElementById('otherInput');
+    inp.style.display = 'block';
+    inp.focus();
+    selectedActivity = '';
+  }
+
+  function goToPhone() {
+    if (isOtherSelected) {
+      const val = document.getElementById('otherInput').value.trim();
+      if (!val) { alert('Tell me what you have in mind! 👀'); return; }
+      selectedActivity = '✏️ ' + val;
+    }
+    if (!selectedActivity) {
+      alert('Pick something fun for us to do! 😄');
+      return;
+    }
+    show('phone-page');
+  }
+
+  async function submitAll() {
+    const phone = document.getElementById('phoneInput').value.trim();
+    if (!phone) { alert("Don't forget your number! 📱"); return; }
+
+    const date  = document.getElementById('dateInput').value;
+    const time  = document.getElementById('timeInput').value;
+    const venue = document.getElementById('locationInput').value.trim();
+
+    const dateObj  = new Date(date + 'T' + time);
+    const niceDate = dateObj.toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    const niceTime = dateObj.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+
+    const payload = { date, time, niceDate, niceTime, venue, activity: selectedActivity, phone };
+
+    /* Show loading state */
+    const btn = document.querySelector('#phone-page .btn-submit');
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending… 💌';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('API error');
+    } catch (err) {
+      /* Silently continue — don't let a network hiccup ruin the moment */
+      console.warn('Email send failed (non-critical):', err);
+    }
+
+    btn.textContent = originalText;
+    btn.disabled = false;
+
+    /* Build summary rows */
+    const rows = [
+      { icon: '📅', label: 'Date & Time', value: `${niceDate} at ${niceTime}` },
+      { icon: '📍', label: 'Venue',        value: venue            },
+      { icon: '🎉', label: 'Activity',     value: selectedActivity  },
+      { icon: '📱', label: 'Your number',  value: phone            },
+    ];
+    document.getElementById('summaryRows').innerHTML = rows.map(r =>
+      `<div class="summary-row">
+        <span class="icon">${r.icon}</span>
+        <span><strong>${r.label}:</strong><br/>${r.value}</span>
+      </div>`
+    ).join('');
+
+    show('final-page');
+  }
+
+  /* ── ADMIN: type "admin" on keyboard ── */
+  let buf = '';
+  document.addEventListener('keydown', e => {
+    buf += e.key;
+    if (buf.includes('admin')) { buf = ''; openAdmin(); }
+    if (buf.length > 20) buf = buf.slice(-10);
+  });
+
+  function openAdmin() {
+    const all  = JSON.parse(localStorage.getItem('dateResponses') || '[]');
+    const list = document.getElementById('responsesList');
+    list.innerHTML = all.length === 0
+      ? '<p class="no-responses">No responses yet. 🥺 Share the link!</p>'
+      : all.map((r, i) =>
+          `<div class="response-card">
+            <strong>#${i+1}</strong> — ${new Date(r.timestamp).toLocaleString('en-IN')}<br/>
+            📅 <strong>${r.niceDate}</strong> at <strong>${r.niceTime}</strong><br/>
+            📍 Venue: <strong>${r.venue}</strong><br/>
+            🎉 Activity: <strong>${r.activity}</strong><br/>
+            📱 Phone: <strong>${r.phone}</strong>
+          </div>`
+        ).join('');
+    document.getElementById('admin-panel').style.display = 'block';
+  }
+
+  function closeAdmin()  { document.getElementById('admin-panel').style.display = 'none'; }
+  function clearResponses() {
+    if (confirm('Delete all responses? This cannot be undone.')) {
+      localStorage.removeItem('dateResponses');
+      closeAdmin();
+    }
+  }
+</script>
+</body>
+</html>

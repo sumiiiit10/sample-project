@@ -1,0 +1,7 @@
+{
+  "name": "date-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Will you go on a date with me, Jaanu?",
+  "engines": { "node": ">=18" }
+}
